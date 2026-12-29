@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "radio-edit-maker"
+version = "0.1.0"
+description = "Prepare aligned vocals and instrumentals for radio edits"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE", "LICENSE_Meta", "LICENSE_PupuM2D"]
+dependencies = [
+    "torch>=2.11", "torchaudio>=2.11", "torchcodec>=1.0", "numpy",
+    "mlx>=0.33; sys_platform == 'darwin' and platform_machine == 'arm64'",
+]
+
+[project.scripts]
+radio-edit-maker = "radio_edit_maker.cli:main"
+
+[tool.setuptools]
+packages = ["radio_edit_maker"]
